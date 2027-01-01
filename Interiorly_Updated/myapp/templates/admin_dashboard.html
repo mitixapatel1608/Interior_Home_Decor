@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interiorly - Admin Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f4f4;
+        }
+
+        .header {
+            background: #694f16;
+            color: white;
+            padding: 22px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h2 {
+            font-size: 25px;
+        }
+
+        .logout {
+            background: white;
+            color: #694f16;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .container {
+            padding: 35px;
+        }
+
+        .container h2 {
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-left: 5px solid #694f16;
+        }
+
+        .card h3 {
+            color: #555;
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #694f16;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h2>Interior Home Decor | Admin</h2>
+        <a href="/logout/" class="logout">Logout</a>
+    </div>
+
+    <div class="container">
+
+        <h2>Admin Dashboard</h2>
+
+        <div class="dashboard">
+
+            <div class="card">
+                <h3>Total Registered Users</h3>
+                <p>{{ total_users }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Portfolios</h3>
+                <p>{{ total_portfolios }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Packages</h3>
+                <p>{{ total_packages }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Bookings</h3>
+                <p>{{ total_bookings }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Contact Messages</h3>
+                <p>{{ total_contacts }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Customer Reviews</h3>
+                <p>{{ total_reviews }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Payments</h3>
+                <p>{{ total_payments }}</p>
+            </div>
+
+            <div class="card">
+                <h3>AI Room Designs</h3>
+                <p>{{ total_ai_designs }}</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

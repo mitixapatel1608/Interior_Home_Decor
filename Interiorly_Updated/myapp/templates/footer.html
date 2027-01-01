@@ -1,0 +1,444 @@
+{% load static %}
+<!-- ================= FOOTER ================= -->
+<footer class="w3l-footer-22">
+  <div class="footer-accent" aria-hidden="true"></div>
+  <div class="footer-glow footer-glow--left" aria-hidden="true"></div>
+  <div class="footer-glow footer-glow--right" aria-hidden="true"></div>
+
+  <div class="footer-main">
+    <div class="footer-container">
+      <div class="footer-grid">
+
+        <!-- ================= BRAND ================= -->
+        <div class="footer-brand">
+          <a href="/" class="footer-logo" aria-label="Design Your Place — Home">
+            <span class="footer-logo__mark">D</span>
+            <span class="footer-logo__text">Design Your <em>Place</em></span>
+          </a>
+          <p class="footer-brand__desc">
+            Design Your Place transforms homes, offices, and commercial spaces
+            with creative, functional designs. We bring your vision to life
+            with style, innovation, and expert craftsmanship.
+          </p>
+          <div class="footer-socials" aria-label="Social links">
+            <a href="#" aria-label="Facebook"><i class="fa fa-facebook" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa fa-instagram" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa fa-twitter" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fa fa-pinterest" aria-hidden="true"></i></a>
+          </div>
+        </div>
+
+        <!-- ================= USEFUL LINKS ================= -->
+        <div class="footer-col">
+          <h6 class="footer-col__title">Useful Links</h6>
+          <ul class="footer-list">
+            <li><a href="/contact"><span class="footer-list__dot" aria-hidden="true"></span>Contact Us</a></li>
+            <li><a href="/about"><span class="footer-list__dot" aria-hidden="true"></span>About Us</a></li>
+            <li><a href="/showportfolio"><span class="footer-list__dot" aria-hidden="true"></span>Portfolio</a></li>
+            <li><a href="/showpackage"><span class="footer-list__dot" aria-hidden="true"></span>Packages</a></li>
+          </ul>
+        </div>
+
+        <!-- ================= SOLUTIONS ================= -->
+        <div class="footer-col">
+          <h6 class="footer-col__title">Our Solutions</h6>
+          <ul class="footer-list">
+            <li><a href="/Residential"><span class="footer-list__dot" aria-hidden="true"></span>Residential Interior Design</a></li>
+            <li><a href="/Commercial"><span class="footer-list__dot" aria-hidden="true"></span>Commercial Interior Design</a></li>
+            <li><a href="{% url 'ai_room_designer' %}"><span class="footer-list__dot" aria-hidden="true"></span>AI Room Designer</a></li>
+            <li><a href="/Register"><span class="footer-list__dot" aria-hidden="true"></span>Get Started</a></li>
+          </ul>
+        </div>
+
+        <!-- ================= CONTACT ================= -->
+        <div class="footer-col footer-col--contact">
+          <h6 class="footer-col__title">Get in Touch</h6>
+          <ul class="footer-contact">
+            <li>
+              <span class="footer-contact__icon"><i class="fa fa-map-marker" aria-hidden="true"></i></span>
+              <span>123 Design Street,<br>Creative District</span>
+            </li>
+            <li>
+              <span class="footer-contact__icon"><i class="fa fa-phone" aria-hidden="true"></i></span>
+              <a href="tel:+911234567890">+91 12345 67890</a>
+            </li>
+            <li>
+              <span class="footer-contact__icon"><i class="fa fa-envelope" aria-hidden="true"></i></span>
+              <a href="mailto:hello@furnishings.com">hello@furnishings.com</a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- ================= BOTTOM BAR ================= -->
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          © <span data-year>2026</span> Design Your Place.
+          <span class="footer-copy__sep" aria-hidden="true">·</span>
+          All rights reserved.
+        </p>
+        <ul class="footer-legal">
+          <li><a href="/about">Privacy</a></li>
+          <li><a href="/about">Terms</a></li>
+          <li><a href="/contact">Support</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  /* ============================================================
+     FOOTER — Dark Warm Gallery Palette
+     ============================================================ */
+  .w3l-footer-22 {
+    position: relative;
+    background: #0c0e12;
+    color: #f5f2ec;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+    isolation: isolate;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .w3l-footer-22 *,
+  .w3l-footer-22 *::before,
+  .w3l-footer-22 *::after { box-sizing: border-box; }
+
+  /* ---------- Top accent bar ---------- */
+  .w3l-footer-22 .footer-accent {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #c96a4a 0%, #c9a35a 50%, #c96a4a 100%);
+    background-size: 200% 100%;
+    animation: footerAccentShift 8s ease-in-out infinite;
+    z-index: 3;
+  }
+  @keyframes footerAccentShift {
+    0%, 100% { background-position: 0% 0; }
+    50% { background-position: 100% 0; }
+  }
+
+  /* ---------- Ambient glows ---------- */
+  .w3l-footer-22 .footer-glow {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .w3l-footer-22 .footer-glow--left {
+    top: -200px;
+    left: -160px;
+    width: 520px;
+    height: 520px;
+    background: radial-gradient(circle, rgba(201, 106, 74, 0.16) 0%, transparent 65%);
+  }
+  .w3l-footer-22 .footer-glow--right {
+    bottom: -220px;
+    right: -180px;
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, rgba(201, 163, 90, 0.12) 0%, transparent 65%);
+  }
+
+  /* ---------- Main container ---------- */
+  .w3l-footer-22 .footer-main {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 0 2rem;
+  }
+  .w3l-footer-22 .footer-container {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: 40px;
+  }
+
+  /* ---------- Grid ---------- */
+  .w3l-footer-22 .footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+    gap: 3rem;
+    padding-bottom: 3.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  /* ============================================================
+     BRAND
+     ============================================================ */
+  .w3l-footer-22 .footer-brand { max-width: 380px; }
+
+  .w3l-footer-22 .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    margin-bottom: 1.3rem;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .w3l-footer-22 .footer-logo:hover { transform: translateY(-2px); }
+  .w3l-footer-22 .footer-logo__mark {
+    display: inline-grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #c96a4a 0%, #c9a35a 100%);
+    color: #fff;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1;
+    box-shadow: 0 12px 26px -12px rgba(201, 106, 74, 0.6);
+  }
+  .w3l-footer-22 .footer-logo__text {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: #f5f2ec;
+    line-height: 1.1;
+  }
+  .w3l-footer-22 .footer-logo__text em {
+    font-style: italic;
+    color: #e0bf7c;
+  }
+
+  .w3l-footer-22 .footer-brand__desc {
+    font-family: "Inter", sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: rgba(245, 242, 236, 0.62);
+    margin: 0 0 1.6rem;
+  }
+
+  /* ---------- Socials ---------- */
+  .w3l-footer-22 .footer-socials {
+    display: flex;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+  }
+  .w3l-footer-22 .footer-socials a {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #f5f2ec;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition:
+      background 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .w3l-footer-22 .footer-socials a:hover {
+    background: #c96a4a;
+    border-color: #c96a4a;
+    color: #fff;
+    transform: translateY(-3px);
+  }
+
+  /* ============================================================
+     COLUMNS
+     ============================================================ */
+  .w3l-footer-22 .footer-col__title {
+    font-family: "Inter", sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #e08a6a;
+    margin: 0 0 1.4rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .w3l-footer-22 .footer-col__title::before {
+    content: "";
+    width: 20px;
+    height: 1px;
+    background: #e08a6a;
+  }
+
+  /* ---------- Link list ---------- */
+  .w3l-footer-22 .footer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  .w3l-footer-22 .footer-list li a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: "Inter", sans-serif;
+    font-size: 0.9rem;
+    color: rgba(245, 242, 236, 0.68);
+    text-decoration: none;
+    transition:
+      color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .w3l-footer-22 .footer-list li a:hover {
+    color: #f5f2ec;
+    transform: translateX(4px);
+  }
+  .w3l-footer-22 .footer-list__dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(201, 106, 74, 0.6);
+    flex-shrink: 0;
+    transition:
+      background 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .w3l-footer-22 .footer-list li a:hover .footer-list__dot {
+    background: #e08a6a;
+    box-shadow: 0 0 0 4px rgba(201, 106, 74, 0.18);
+  }
+
+  /* ---------- Contact ---------- */
+  .w3l-footer-22 .footer-contact {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .w3l-footer-22 .footer-contact li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    font-family: "Inter", sans-serif;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: rgba(245, 242, 236, 0.68);
+  }
+  .w3l-footer-22 .footer-contact li a {
+    color: rgba(245, 242, 236, 0.68);
+    text-decoration: none;
+    transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .w3l-footer-22 .footer-contact li a:hover { color: #e08a6a; }
+  .w3l-footer-22 .footer-contact__icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, rgba(201, 106, 74, 0.18) 0%, rgba(201, 163, 90, 0.1) 100%);
+    border: 1px solid rgba(201, 106, 74, 0.26);
+    color: #e08a6a;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ============================================================
+     BOTTOM BAR
+     ============================================================ */
+  .w3l-footer-22 .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-top: 1.8rem;
+    flex-wrap: wrap;
+  }
+  .w3l-footer-22 .footer-copy {
+    font-family: "Inter", sans-serif;
+    font-size: 0.82rem;
+    color: rgba(245, 242, 236, 0.5);
+    margin: 0;
+  }
+  .w3l-footer-22 .footer-copy__sep {
+    margin: 0 0.5rem;
+    color: rgba(245, 242, 236, 0.28);
+  }
+  .w3l-footer-22 .footer-legal {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .w3l-footer-22 .footer-legal li a {
+    font-family: "Inter", sans-serif;
+    font-size: 0.82rem;
+    color: rgba(245, 242, 236, 0.5);
+    text-decoration: none;
+    transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .w3l-footer-22 .footer-legal li a:hover { color: #e08a6a; }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 1100px) {
+    .w3l-footer-22 .footer-container { padding-inline: 32px; }
+    .w3l-footer-22 .footer-grid {
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 2.5rem;
+    }
+    .w3l-footer-22 .footer-col--contact {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .w3l-footer-22 .footer-container { padding-inline: 20px; }
+    .w3l-footer-22 .footer-main { padding: 4rem 0 1.8rem; }
+    .w3l-footer-22 .footer-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 2.2rem;
+      padding-bottom: 2.8rem;
+    }
+    .w3l-footer-22 .footer-brand {
+      grid-column: 1 / -1;
+      max-width: none;
+    }
+    .w3l-footer-22 .footer-bottom {
+      flex-direction: column;
+      text-align: center;
+      gap: 1rem;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .w3l-footer-22 .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .w3l-footer-22 .footer-logo__text { font-size: 1.25rem; }
+    .w3l-footer-22 .footer-logo__mark { width: 38px; height: 38px; font-size: 1.2rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .w3l-footer-22 *,
+    .w3l-footer-22 *::before,
+    .w3l-footer-22 *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+</style>
+
+<script>
+  /* Auto-update copyright year */
+  (function () {
+    var y = document.querySelector(".w3l-footer-22 [data-year]");
+    if (y) y.textContent = new Date().getFullYear();
+  })();
+</script>
+<!-- =============== //FOOTER ================ -->

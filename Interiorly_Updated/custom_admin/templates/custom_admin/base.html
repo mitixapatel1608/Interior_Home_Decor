@@ -1,0 +1,49 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Admin Dashboard{% endblock %} | Interior Home Decor</title>
+  <script>
+    (() => {
+      try {
+        const savedTheme = localStorage.getItem("custom-admin-theme");
+        document.documentElement.dataset.theme = savedTheme === "light" ? "light" : "dark";
+      } catch (_) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="{% static 'custom_admin/css/admin.css' %}?v=2">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="{% url 'custom_admin:dashboard' %}">
+      <span class="brand-mark">I</span><span><strong>Interior</strong><small>HOME DECOR</small></span>
+    </a>
+    <div class="side-label">WORKSPACE</div>
+    <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'custom_admin:dashboard' %}">▦ <span>Dashboard</span></a>
+    <div class="side-label">MANAGEMENT</div>
+    {% for item in sidebar_models %}
+      <a class="nav-link {% if model_name == item.model_name %}active{% endif %}" href="{% url 'custom_admin:model_list' item.model_name %}">◇ <span>{{ item.label }}</span></a>
+    {% endfor %}
+    <div class="side-label">DJANGO</div>
+    <a class="nav-link" href="/admin/">⚙ <span>Full Admin / Add & Edit</span></a>
+    <form method="post" action="{% url 'custom_admin:logout' %}">{% csrf_token %}<a class="nav-link" href="/admin/login/" onclick="this.closest('form').requestSubmit(); return false;">↪ <span>Log out</span></a><noscript><button type="submit">Log out</button></noscript></form>
+    <div class="sidebar-footer">Interior Home Decor<br><small>Administration panel</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+      <div><span class="eyebrow">ADMINISTRATION</span><h1>{% block page_heading %}Dashboard{% endblock %}</h1></div>
+      <div class="top-actions"><button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Dark theme"><span class="theme-label">Dark</span><span class="theme-track" aria-hidden="true"><span class="theme-thumb"></span></span><span class="theme-label">Light</span></button><span class="status-dot"></span><span>Signed in as <strong>{{ request.user.username }}</strong></span><a class="avatar" href="/admin/">{{ request.user.username|first|upper }}</a></div>
+    </header>
+    <section class="content">{% for message in messages %}<p class="pill">{{ message }}</p>{% endfor %}{% block content %}{% endblock %}</section>
+    <footer class="footer">© {% now "Y" %} Interior Home Decor <span>Designed for simple management</span></footer>
+  </main>
+</div>
+<script src="{% static 'custom_admin/js/admin.js' %}?v=2"></script>
+</body>
+</html>

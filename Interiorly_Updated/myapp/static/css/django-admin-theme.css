@@ -1,0 +1,150 @@
+/* Theme tokens shared with the custom admin. The admin's text and controls stay intact. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: #4c382c;
+  --secondary: #72533e;
+  --accent: #e1c6ad;
+  --primary-fg: #fffaf5;
+  --body-fg: #f0e8e1;
+  --body-bg: #211b18;
+  --body-quiet-color: #c1b1a4;
+  --body-medium-color: #d6c8bd;
+  --body-loud-color: #fffaf5;
+  --header-color: #f4ece5;
+  --header-branding-color: #e1c6ad;
+  --header-bg: #191411;
+  --header-link-color: #f4ece5;
+  --breadcrumbs-fg: #e1c6ad;
+  --breadcrumbs-link-fg: #fffaf5;
+  --breadcrumbs-bg: #382a21;
+  --link-fg: #e1c6ad;
+  --link-hover-color: #fffaf5;
+  --link-selected-fg: #c8a98f;
+  --hairline-color: #4b3d35;
+  --border-color: #5a493e;
+  --error-fg: #f1a59c;
+  --message-debug-bg: #3b302a;
+  --message-info-bg: #30434a;
+  --message-success-bg: #293b2d;
+  --message-warning-bg: #493923;
+  --message-error-bg: #4b2d29;
+  --darkened-bg: #2b231f;
+  --selected-bg: #3b302a;
+  --selected-row: #45352a;
+  --button-fg: #fffaf5;
+  --button-bg: #72533e;
+  --button-hover-bg: #5f4536;
+  --default-button-bg: #80604b;
+  --default-button-hover-bg: #72533e;
+  --close-button-bg: #55463b;
+  --close-button-hover-bg: #44362d;
+  --delete-button-bg: #8f453d;
+  --delete-button-hover-bg: #75372f;
+  --object-tools-fg: #fffaf5;
+  --object-tools-bg: #55463b;
+  --object-tools-hover-bg: #44362d;
+  --field-bg: #211b18;
+  --field-fg: #f0e8e1;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --primary: #80604b;
+  --secondary: #684b37;
+  --accent: #f0dfd0;
+  --primary-fg: #fffaf5;
+  --body-fg: #34271f;
+  --body-bg: #f1e8df;
+  --body-quiet-color: #766458;
+  --body-medium-color: #57473d;
+  --body-loud-color: #30231c;
+  --header-color: #fffaf5;
+  --header-branding-color: #f0dfd0;
+  --header-bg: #604633;
+  --header-link-color: #fffaf5;
+  --breadcrumbs-fg: #ead8c8;
+  --breadcrumbs-link-fg: #fffaf5;
+  --breadcrumbs-bg: #75563f;
+  --link-fg: #76553e;
+  --link-hover-color: #4c3425;
+  --link-selected-fg: #604633;
+  --hairline-color: #dfcbbb;
+  --border-color: #d4beaa;
+  --error-fg: #a53c32;
+  --message-debug-bg: #eee5dc;
+  --message-info-bg: #e2edf0;
+  --message-success-bg: #e1eee2;
+  --message-warning-bg: #f5ecd8;
+  --message-error-bg: #f5e4e1;
+  --darkened-bg: #f5ebe2;
+  --selected-bg: #ead9ca;
+  --selected-row: #f4e5d4;
+  --button-fg: #fffaf5;
+  --button-bg: #80604b;
+  --button-hover-bg: #684b37;
+  --default-button-bg: #72533e;
+  --default-button-hover-bg: #604633;
+  --close-button-bg: #806d5e;
+  --close-button-hover-bg: #665448;
+  --delete-button-bg: #9a443a;
+  --delete-button-hover-bg: #7d342c;
+  --object-tools-fg: #fffaf5;
+  --object-tools-bg: #806d5e;
+  --object-tools-hover-bg: #665448;
+  --field-bg: #fffdfb;
+  --field-fg: #34271f;
+}
+
+html[data-theme] body { background: var(--body-bg); color: var(--body-fg); }
+html[data-theme] #header { background: var(--header-bg); color: var(--header-color); }
+html[data-theme] #branding { align-items: center; gap: 14px; }
+html[data-theme] #site-name { white-space: nowrap; }
+html[data-theme] .breadcrumbs { border-color: var(--hairline-color); }
+html[data-theme] #nav-sidebar { background: var(--body-bg); border-color: var(--hairline-color); }
+html[data-theme] #nav-sidebar .current-model { background: var(--selected-bg); }
+html[data-theme] .module, html[data-theme] .inline-group,
+html[data-theme] .dashboard .module table { background: var(--body-bg); border-color: var(--hairline-color); }
+html[data-theme] .module h2, html[data-theme] .module caption,
+html[data-theme] .inline-group h2 { background: var(--primary); color: var(--primary-fg); }
+html[data-theme] thead th, html[data-theme] tfoot th { background: var(--darkened-bg); color: var(--body-medium-color); }
+html[data-theme] .row1 { background: var(--body-bg); }
+html[data-theme] .row2 { background: var(--darkened-bg); }
+html[data-theme] tr.selected { background: var(--selected-row); }
+html[data-theme] fieldset, html[data-theme] .form-row,
+html[data-theme] .aligned .form-row { border-color: var(--hairline-color); }
+html[data-theme] input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html[data-theme] textarea, html[data-theme] select,
+html[data-theme] .vTextField, html[data-theme] .vLargeTextField {
+  border-color: var(--border-color);
+  background-color: var(--field-bg);
+  color: var(--field-fg);
+}
+html[data-theme] select option { background: var(--field-bg); color: var(--field-fg); }
+html[data-theme] #changelist-filter { background: var(--darkened-bg); border-color: var(--hairline-color); }
+html[data-theme] #changelist-filter h2 { background: var(--primary); color: var(--primary-fg); }
+html[data-theme] #changelist-filter li.selected { border-color: var(--nude, #c8a98f); }
+html[data-theme] .paginator, html[data-theme] #toolbar,
+html[data-theme] .object-tools a { border-color: var(--hairline-color); }
+html[data-theme] .help, html[data-theme] p.help, html[data-theme] form p.help { color: var(--body-quiet-color); }
+html[data-theme] .admin-theme-switch {
+  display: inline-flex; flex: 0 0 auto; align-items: center; gap: 7px;
+  padding: 6px 9px; border: 1px solid #c8a98f; border-radius: 999px;
+  background: #342a25; color: #c1b1a4; font: 600 11px/1.2 system-ui, sans-serif;
+  cursor: pointer; white-space: nowrap;
+}
+html[data-theme] .admin-theme-switch:hover { border-color: #e1c6ad; }
+html[data-theme] .admin-theme-track { display: inline-flex; align-items: center; width: 32px; height: 18px; padding: 2px; border-radius: 999px; background: #80604b; }
+html[data-theme] .admin-theme-track > span { width: 14px; height: 14px; border-radius: 50%; background: #fffaf5; box-shadow: 0 1px 3px #0004; transition: transform .2s; }
+html[data-theme="dark"] .admin-theme-label:first-child,
+html[data-theme="light"] .admin-theme-label:last-child { color: #fffaf5; }
+html[data-theme="light"] .admin-theme-switch { background: #f5ebe2; color: #766458; }
+html[data-theme="light"] .admin-theme-switch:hover { background: #ead9ca; }
+html[data-theme="light"] .admin-theme-track > span { transform: translateX(14px); }
+html[data-theme="light"] .admin-theme-label:first-child { color: #766458; }
+
+@media (max-width: 767px) {
+  html[data-theme] #header { align-items: flex-start; gap: 10px; padding: 12px 16px; }
+  html[data-theme] #branding { flex-wrap: wrap; gap: 8px; }
+  html[data-theme] #site-name { font-size: 1.15rem; }
+  html[data-theme] #user-tools { margin-inline-start: 0; }
+}

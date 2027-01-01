@@ -1,0 +1,15 @@
+{% extends "custom_admin/base.html" %}
+{% block title %}{{ model_label }}{% endblock %}
+{% block page_heading %}{{ model_label }}{% endblock %}
+{% block content %}
+<div class="list-intro"><div><p>Browse records stored in this project table.</p><span class="pill">{{ page_obj.paginator.count }} total records</span></div>{% if crud %}<a class="button" href="{% url 'custom_admin:record_add' model_name %}">＋ Add new record</a>{% endif %}</div>
+<div class="panel data-panel">
+  <form class="search-form" method="get"><span>⌕</span><input type="search" name="q" value="{{ query }}" placeholder="Search records..."><button class="button" type="submit">Search</button>{% if query %}<a class="clear-link" href="?">Clear</a>{% endif %}</form>
+  <div class="table-wrap"><table><thead><tr>{% for field in fields %}<th>{{ field.verbose_name|capfirst }}</th>{% endfor %}{% if is_cart %}<th>Subtotal (INR)</th>{% endif %}<th>Action</th></tr></thead><tbody>
+  {% for row in rows %}<tr>{% for value in row.values %}<td title="{{ value }}">{{ value|truncatechars:70 }}</td>{% endfor %}<td>{% if crud %}<a class="row-action" href="{% url 'custom_admin:record_edit' model_name row.pk %}">Edit</a> · <a class="row-action" href="{% url 'custom_admin:record_delete' model_name row.pk %}">Delete</a>{% else %}View only{% endif %}</td></tr>
+  {% empty %}<tr><td class="empty-cell" colspan="{{ fields|length|add:1 }}">No matching records found.</td></tr>{% endfor %}
+  </tbody></table></div>
+  <div class="pagination"><span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span><div>{% if page_obj.has_previous %}<a href="?q={{ query|urlencode }}&page={{ page_obj.previous_page_number }}">← Previous</a>{% endif %}{% if page_obj.has_next %}<a href="?q={{ query|urlencode }}&page={{ page_obj.next_page_number }}">Next →</a>{% endif %}</div></div>
+</div>
+<p class="hint">{% if crud %}Add, edit or delete records directly within this panel.{% else %}Read-only records from the customer side.{% endif %}</p>
+{% endblock %}
